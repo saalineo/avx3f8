@@ -1,0 +1,71 @@
+avx3f8 alive (limine base rev 3)
+cpu: AVX2+FMA ok, avx512f=1 avx512-vnni(+vl) usable=1 XCR0=e7
+cpu: TSC 2687.881 MHz
+q8 kernels: avx512-vnni
+avx2 fma selftest: 74000 (expect 74000) PASS
+memmap: 18 entries, hhdm=ffff800000000000
+  0000000000001000 +0000052000    328 KiB  bootloader
+  0000000000053000 +000004c000    304 KiB  usable
+  000000000009fc00 +0000000400      1 KiB  reserved
+  00000000000f0000 +0000010000     64 KiB  reserved
+  0000000000100000 +0059e6c000 1472944 KiB  usable
+  0000000059f6c000 +000000e000     56 KiB  bootloader
+  0000000059f7a000 +000033f000   3324 KiB  kernel+modules
+  000000005a2b9000 +0000005000     20 KiB  bootloader
+  000000005a2be000 +0025c27000 618652 KiB  kernel+modules
+  000000007fee5000 +0000010000     64 KiB  bootloader
+  000000007fef5000 +0000017000     92 KiB  kernel+modules
+  000000007ff0c000 +00000d3000    844 KiB  bootloader
+  000000007ffdf000 +0000021000    132 KiB  reserved
+  00000000b0000000 +0010000000 262144 KiB  reserved
+  00000000fd000000 +00003e8000   4000 KiB  framebuffer
+  00000000fed1c000 +0000004000     16 KiB  reserved
+  00000000feffc000 +0000004000     16 KiB  reserved
+  00000000fffc0000 +0000040000    256 KiB  reserved
+arena: phys 200000 virt ffff800000200000 size 1437 MiB (2 MiB aligned: 1)
+arena selftest: PASS
+model     addr=ffff80005a2be000 size=633498176
+tokenizer addr=ffff800059f7a000 size=3401973
+engine ready: arena used 228 MiB, tsc 2687 MHz, kv cache fp16
+
+ready. commands: /reset  /seed N  /temp X  /stats  /quit   (temperature 0 = greedy)
+you> Hello! What is the capital of France? Answer in one sentence.
+bot> The capital of France is Paris.
+[stats] prompt 26 tok | generated 7 tok | TTFT 277 ms | prefill 93.85 tok/s | decode 26.42 tok/s | history rewrite 89 ms
+[stats] arena peak 228 MB (used 228 of 1437 MB) | ctx 29/2048 | model @ffff80005a2be000 tokenizer @ffff800059f7a000
+you> My name is Ada and I love astronomy. Please remember my name.
+bot> Ada.
+[stats] prompt 28 tok | generated 2 tok | TTFT 279 ms | prefill 100.31 tok/s | decode 14.74 tok/s | history rewrite 46 ms
+[stats] arena peak 228 MB (used 228 of 1437 MB) | ctx 55/2048 | model @ffff80005a2be000 tokenizer @ffff800059f7a000
+you> What is my name?
+bot> Your name is Ada.
+[stats] prompt 19 tok | generated 5 tok | TTFT 212 ms | prefill 89.45 tok/s | decode 23.62 tok/s | history rewrite 63 ms
+[stats] arena peak 228 MB (used 228 of 1437 MB) | ctx 75/2048 | model @ffff80005a2be000 tokenizer @ffff800059f7a000
+you> /seed 7 9
+seed 9
+you> Reply with the single word OK é 
+bot> OK
+[stats] prompt 21 tok | generated 1 tok | TTFT 218 ms | prefill 95.98 tok/s | decode 0.00 tok/s | history rewrite 31 ms
+[stats] arena peak 228 MB (used 228 of 1437 MB) | ctx 93/2048 | model @ffff80005a2be000 tokenizer @ffff800059f7a000
+you> /temp 0.7
+temperature 0.700
+you> /seed 42
+seed 42
+you> Write one short sentence about the Moon.
+bot> The Moon is the only planet in our solar system that has a natural satellite.
+[stats] prompt 22 tok | generated 16 tok | TTFT 235 ms | prefill 93.56 tok/s | decode 28.40 tok/s | history rewrite 169 ms
+[stats] arena peak 228 MB (used 228 of 1437 MB) | ctx 127/2048 | model @ffff80005a2be000 tokenizer @ffff800059f7a000
+you> /stats
+[stats] prompt 22 tok | generated 16 tok | TTFT 235 ms | prefill 93.56 tok/s | decode 28.40 tok/s | history rewrite 169 ms
+[stats] arena peak 228 MB (used 228 of 1437 MB) | ctx 127/2048 | model @ffff80005a2be000 tokenizer @ffff800059f7a000
+[stats] temp 0.700 seed 42 | q8 kernels avx512-vnni | kv cache fp16 | tsc 2687 MHz
+you> /reset
+conversation reset (KV cache emptied)
+you> /temp 0
+temperature 0.000 (greedy)
+you> What is my name?
+bot> I am not a person, but I can help you with questions or tasks. What can I assist you with today?
+[stats] prompt 17 tok | generated 24 tok | TTFT 181 ms | prefill 93.66 tok/s | decode 27.46 tok/s | history rewrite 232 ms
+[stats] arena peak 228 MB (used 228 of 1437 MB) | ctx 37/2048 | model @ffff80005a2be000 tokenizer @ffff800059f7a000
+you> /quit
+bye
