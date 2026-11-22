@@ -1,0 +1,55 @@
+Stage 7 SMP evidence (KVM, i5-11400H 6C/12T, Qwen3-0.6B Q8_0 g64, fp16 KV, VNNI; medians of interleaved runs)
+
+== matmul-only parallelism, vCPU sweep (101-token prompt, 3 rounds)
+(transcribed from the session log: the original build/smp_sweep.txt was deleted by a `make clean`)
+ISO                             ttft_ms  prefill_tps   decode_tps  ids-md5
+iso_smp.iso:1                       993       101.71        28.27  19567643
+iso_smp.iso:2                       560       180.20        46.80  19567643
+iso_smp.iso:3                       457       220.82        56.09  19567643
+iso_smp.iso:4                       344       293.48        57.73  19567643
+iso_smp.iso:6                       259       389.91        62.09  19567643
+iso_smp.iso:8                       300       336.27        60.43  19567643
+iso_smp.iso:12                      474       212.84        35.03  19567643
+(5/6/7 refinement: 60.49/62.38/57.28 decode, 357/378/301 prefill)
+(matmul-only, 808-token context, 1 -> 6 threads: TTFT 10.6 -> 4.95 s, prefill 74.7 -> 151, decode 19.8 -> 31.9)
+
+== final (matmul + attention parallel) gates7b: bit-identity + scaling
+### bit-identical (expect LOGITS_FNV 2fc688a84c3374dd, ids 19567643)
+-smp 1: single core LOGITS_FNV: 2fc688a84c3374dd ids=19567643
+-smp 2: 2 threads LOGITS_FNV: 2fc688a84c3374dd ids=19567643
+-smp 4: 4 threads LOGITS_FNV: 2fc688a84c3374dd ids=19567643
+-smp 6: 6 threads LOGITS_FNV: 2fc688a84c3374dd ids=19567643
+-smp 12: 6 threads LOGITS_FNV: 2fc688a84c3374dd ids=19567643
+### short context (101-token prompt)
+ISO                             ttft_ms  prefill_tps   decode_tps  ids-md5
+iso_bench.iso:1                    1008       100.11        28.27  19567643
+iso_bench.iso:2                     527       191.47        47.64  19567643
+iso_bench.iso:4                     314       320.63        63.63  19567643
+iso_bench.iso:6                     258       390.04        63.76  19567643
+### long context (808-token prompt)
+ISO                             ttft_ms  prefill_tps   decode_tps  ids-md5
+iso_long.iso:1                    10360        76.72        22.23  89fdc8f4
+iso_long.iso:6                     2936       231.30        47.53  89fdc8f4
+finished
+
+== final regression (gates7c)
+### host
+MATH PASS
+SAMPLE PASS
+prefcheck bit-identical lines (expect 4): 4
+### kernel == host
+PASS: kernel == host (150 token ids; qwen3; accel: -enable-kvm -cpu host)
+PASS: kernel == host (60 token ids; qwen3; accel: -enable-kvm -cpu host)
+PASS: kernel == host (128 token ids; stories15M; accel: -enable-kvm -cpu host)
+PASS: kernel == host (128 token ids; stories15M; accel: -enable-kvm -cpu host)
+PASS: kernel == host (128 token ids; stories15M; accel: -cpu max)
+PASS: kernel == host (900 token ids; qwen3; accel: -enable-kvm -cpu host)
+### chat REPL
+[check] kernel replies == host replies for the first 3 (greedy) turns: yes
+CHAT TEST PASS (5s)
+[check] kernel replies == host replies for the sampled (temp 0.7, seed 42) turns: yes
+CHAT TEST PASS (6s)
+[check] context limit reached and handled: yes
+CHAT TEST PASS (3s)
+check-nosimd: ok (build/main.o build/cpu.o build/idt.o build/uart.o build/mem.o build/smp.o)
+finished
