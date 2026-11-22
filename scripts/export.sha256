@@ -1,0 +1,6 @@
+# sha256 of the exporter's output (python3 + numpy). The exporter is deterministic; a mismatch is only a warning here,
+# but then the golden token ids in tests/golden may legitimately differ.
+8800593648b604d723b3655c61c3112890cb1ff4df0beec7ec9778f6f6c4829c  build/models/qwen3.model
+294f39ab7da402a62ddecbb82a581ce3db4832193a4eb0c64d5b53b4aa443bbb  build/models/qwen3.tok
+88d979fb4205d6a3ce829f16acdb5b3d7c9086a8c292406deffbda523907a588  build/models/stories15M.model
+cb6dfa13d79dd9777204d50d00bee19c38482586a84860bf157793cf897da6b0  build/models/stories15M.tok

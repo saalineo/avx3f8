@@ -1,0 +1,11 @@
+# sha256 of every downloaded input (path relative to the repo root). A file that is not listed is recorded here on
+# its first download (the script appends it); a listed file that does not match is deleted and the run fails.
+660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd  models/Qwen3-0.6B/config.json
+2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2  models/Qwen3-0.6B/generation_config.json
+aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4  models/Qwen3-0.6B/tokenizer.json
+d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101  models/Qwen3-0.6B/tokenizer_config.json
+f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b  models/Qwen3-0.6B/model.safetensors
+cd590644d963867a2b6e5a1107f51fad663c41d79c149fbecbbb1f95fa81f49a  models/tinyllamas/stories15M.bin
+50a52ef822ee9e83de5ce9d0be0a025a773d019437f58b5ff9dcafb063ece361  models/tinyllamas/tokenizer.bin
+4e439d0684831672ed318e4b386cb7a918e7c8493b3fc296667d41015bad6d70  vendor/limine/CONFIG.md
+849a9bdd844d97b7e28c187ab06383eeb7fc5d001da5f62b23764fb131457a1f  vendor/limine/PROTOCOL.md
